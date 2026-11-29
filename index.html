@@ -1,0 +1,636 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Угломер</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#172f38;font:17px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:clamp(16px,3vw,44px)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #adb9ad;padding-bottom:14px}header strong{letter-spacing:.13em;font-size:14px}h1{font:clamp(38px,5vw,73px)/1.1 Georgia,serif;letter-spacing:-.06em;margin:28px 0 20px}nav,.chips,#switches{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #acbab6;background:#fffdf8;color:inherit;font:inherit;cursor:pointer;border-radius:22px;padding:8px 15px}button[aria-pressed=true]{background:#234f50;color:white;border-color:#234f50}article{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:20px}section,aside{background:#fffefa;border:1px solid #c9d1c8;border-radius:20px;overflow:hidden}section{background-color:#f9fbf6;background-image:radial-gradient(#bac9c0 1px,transparent 1px);background-size:16px 16px}svg{display:block;width:100%;touch-action:none;cursor:crosshair}aside{padding:22px}h2{font-size:19px;margin:0 0 12px}label{display:block;font-weight:650}input[type=number]{font:36px Georgia;width:110px;border:0;border-bottom:2px solid #00857b;background:transparent;color:#146d68}input[type=range]{width:100%;accent-color:#167a72;margin:19px 0}.chips button,#switches button{font-size:16px;padding:7px 10px}hr{border:0;border-top:1px solid #d4dcd3;margin:20px 0}#results{margin-top:12px;font:22px/1.65 Georgia}#eq{padding:14px 16px;text-align:center;background:#e6eee3;font:clamp(21px,3vw,38px) Georgia}small{display:block;color:#526664;margin:12px 0}svg text{font:600 17px system-ui;paint-order:stroke;stroke:#fafbf5;stroke-width:4px;stroke-linejoin:round}@media(max-width:760px){article{grid-template-columns:1fr}aside{padding:16px}main{padding:14px}nav button{font-size:14px}h1{margin:17px 0}}
+footer{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #adb9ad}footer a{color:#234f50;padding:8px 14px;border:1px solid #acbab6;border-radius:22px;text-decoration:none}footer a:hover,footer a:focus-visible{background:#234f50;color:white}
+:root{--paper:#f9f8f5;--text:#141318;--line:#24232b;--grid:#b8b7c04f;--hi:#c9ff19;--accent:#8721db;--panel:#fffdf5e8;--minor:#4d4954;--ink:#17111a}
+body.blue{--paper:#052244;--text:#f0f6ff;--line:#8cbee9;--grid:#338ccc55;--hi:#ffca35;--accent:#69dafa;--panel:#092849ee;--minor:#c3d8f4;--ink:#001a37;color-scheme:dark}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;color:var(--text)}main{max-width:1480px}.mast,.pens,.form{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.mast{justify-content:space-between;padding:20px 0}h1{margin:0;background:var(--hi);color:var(--ink);padding:1px 18px 6px;text-transform:uppercase;font:1000 clamp(38px,6vw,83px)/1 system-ui;letter-spacing:-.07em;transform:rotate(-2deg);box-shadow:5px 5px var(--accent)}.blue h1{transform:none;color:#fff;box-shadow:none;background:transparent;padding-left:0}button,footer a{color:var(--text);background:var(--panel);border:1.5px solid var(--line);border-radius:7px;font-weight:700}button[aria-pressed=true]{background:var(--hi);color:var(--ink);border-color:var(--line)}aside,details{background:var(--panel);border:2px solid var(--line);border-radius:12px}section#work{border:0;background:none;border-radius:0;min-width:0}#diagram,.card{border:1px solid var(--line);border-radius:9px}#eq{background:var(--hi);color:var(--ink);margin-top:7px;border-radius:6px}.pens{margin:16px 0}.pens button,.pens label{font-size:14px}.pens input{vertical-align:middle;width:34px}article{margin-top:8px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(220px,280px)}.card{margin:0;min-width:0}.card figcaption{margin:0 10px 10px;background:var(--hi);color:var(--ink);padding:5px 10px;font:bold clamp(18px,1.8vw,28px) Georgia;border-radius:4px;display:inline-block}#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}[hidden]{display:none!important}small{color:var(--minor)}input[type=range]{accent-color:var(--accent)}input[type=number]{color:var(--text)}svg text{stroke:var(--paper)}.blue #diagram text{fill:white}.blue #diagram line{filter:brightness(2.4)}.blue #diagram circle{stroke:#a8d7ff}.blue #results div{color:#ffe194!important}.pens,.form{row-gap:8px}.form b{background:var(--paper);border:1px solid var(--line);padding:8px;border-radius:5px}.scroll{overflow-x:auto}details{padding:16px;margin:18px 0}summary{font-size:22px;font-weight:750;cursor:pointer}details h2{margin:20px 0 8px}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:7px;border-bottom:1px solid var(--grid)}th{background:var(--hi);color:var(--ink)}tr.current{outline:2px solid var(--accent);outline-offset:-2px}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font:inherit;line-height:1.1;margin:0 2px}.frac span:first-child{border-bottom:1.4px solid;padding:0 2px}svg{user-select:none}#results{font-size:19px}#results div{margin-bottom:6px}.blue .pens,.blue .mast{color:var(--text)}@media(max-width:820px){article{grid-template-columns:1fr}aside{display:block}}@media(max-width:520px){#cards{grid-template-columns:1fr}.mast{gap:16px}.scroll td,.scroll th{padding:6px 3px}main{padding:10px}}
+
+.angle-box{margin:0 0 4px}
+.angle-box h2{margin-bottom:10px}
+#minuteMode{font-size:15px;line-height:1.25;padding:8px 10px;width:100%;text-align:left;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+#minuteMode::before{content:"";display:block;flex:0 0 11px;height:11px;border:1.5px solid currentColor;border-radius:50%}
+#minuteMode[aria-pressed=true]::before{background:currentColor}
+.angle-fields{display:flex;gap:12px;align-items:flex-start}
+.angle-fields label{flex:1;min-width:0;color:var(--minor);font-size:13px}
+.angle-fields input[type=number]{border-bottom-color:var(--accent);width:100%;font:32px Georgia,serif;padding:2px 0 3px}
+.angle-fields input:disabled{opacity:.57}
+.angle-fields input[aria-invalid=true]{border-bottom:2px solid #c33f55}
+#angleError{color:#962935;font-size:14px;line-height:1.3}
+.blue #angleError{color:#ffb9bb}
+#minuteTools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#minuteTools small{margin:0 3px 0 0}
+#minuteTools button{padding:3px 9px;font-variant-numeric:tabular-nums}
+#minuteTools button:disabled{opacity:.4}
+#range{margin:12px 0}
+@media(max-width:520px){.angle-fields input[type=number]{font-size:28px}#minuteMode{width:auto}}
+
+.mast-actions,.screen-jumps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#screenToggle,.screen-jumps button{min-height:44px}
+#screenToggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.1}
+#screenToggle svg{width:18px;height:18px;touch-action:auto;cursor:inherit;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#screenToggle .collapse-mark,.screen-jumps{display:none}
+#screenToggle[aria-pressed=true] .collapse-mark{display:block}
+#screenToggle[aria-pressed=true] .expand-mark{display:none}
+#screenNote{margin:0 0 10px;color:var(--minor);font-size:14px}
+main{padding-left:max(clamp(16px,3vw,44px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,44px),env(safe-area-inset-right))}
+.screen-mode{overflow-y:auto;background:var(--paper)}
+.screen-mode body{min-height:100vh;min-height:100dvh}
+.screen-mode main{max-width:none;padding:0 18px 18px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.screen-mode main>header{display:none}
+.screen-mode .mast{position:sticky;z-index:5;top:0;gap:8px;margin:0 0 10px;padding:6px 0;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--paper);border-bottom:1px solid var(--line)}
+.screen-mode h1{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em;transform:none;box-shadow:none;padding:2px 8px 4px}
+.screen-mode .pens{margin:9px 0}
+.screen-mode article{min-width:0}
+.screen-mode aside{min-width:0}
+.screen-mode #work,.screen-mode #anglePanel{scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+.screen-mode #diagram{max-height:73vh;max-height:73dvh}
+.screen-mode #cards .card svg{max-height:30vh;max-height:30dvh;min-height:105px}
+.screen-mode #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.screen-mode article{grid-template-columns:minmax(0,1fr) clamp(240px,24vw,340px)}}
+@media(max-width:1000px),(max-height:620px){
+  .screen-mode .screen-jumps{display:flex}
+  .screen-mode .mast{flex-wrap:nowrap}
+  .screen-mode .mast-actions{margin-left:auto}
+  .screen-mode .mast button{padding:5px 9px;font-size:14px}
+}
+@media(max-width:690px){
+  .screen-mode .mast h1{display:none}
+  .screen-mode .mast-actions{flex-wrap:nowrap}
+  .screen-mode .mast button{font-size:13px}
+  .screen-mode .mast #theme{font-size:0;min-width:36px;min-height:44px}
+  .screen-mode #theme::after{content:"◐";font:22px/1 Georgia,serif}
+  .screen-mode .mast{gap:4px}
+  .screen-mode .mast-actions,.screen-mode .screen-jumps{gap:4px}
+  .screen-mode #cards{gap:5px}
+  .screen-mode .card figcaption{font-size:clamp(14px,3.8vw,18px);padding:3px 5px;margin:0 3px 5px}
+  .screen-mode #diagram{max-height:65vh;max-height:65dvh}
+}
+@media(max-width:520px){main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.mast-actions button{min-height:44px}}
+#screenToggle:focus-visible,.screen-jumps button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+#languageSelect{background:var(--panel);color:var(--text);border:1.5px solid var(--line);border-radius:7px;font:700 16px/1.15 system-ui,sans-serif;min-height:44px;padding:6px 4px;cursor:pointer;max-width:100%}
+#languageSelect:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[lang=kk]:not(.screen-mode) h1{font-size:clamp(28px,5.4vw,78px);max-width:100%}
+@media(max-width:1000px),(max-height:620px){.screen-mode #languageSelect{font-size:14px}}
+@media(max-width:860px){.screen-mode .mast h1{display:none}.screen-mode .mast{flex-wrap:wrap}}
+@media(max-width:570px){
+ .screen-mode #screenLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .screen-mode #screenToggle{width:40px;padding:5px}
+ .screen-mode .mast-actions{flex-wrap:wrap}
+ .screen-mode #languageSelect{font-size:14px;max-width:98px}
+}
+
+#pageFrame{width:100%;overflow-x:auto;overflow-y:hidden}
+#pageSize{position:relative;margin-inline:auto;overflow:hidden}
+#pageMain{transform-origin:0 0;margin:0;width:var(--layout-width,100%)}
+#zoomDock{position:fixed;z-index:12;right:10px;bottom:10px;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;flex-direction:column;gap:5px;max-width:calc(100% - 20px)}
+#zoomToggle,#zoomPanel{background:var(--paper);border:1.5px solid var(--line);border-radius:9px;color:var(--text);box-shadow:2px 3px 0 var(--line)}
+#zoomToggle{display:flex;gap:7px;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;font-size:15px}
+#zoomToggle[aria-expanded=true]{background:var(--hi);color:var(--ink)}
+#zoomToggle svg{width:18px;height:18px;cursor:inherit;touch-action:auto;fill:none;stroke:currentColor;stroke-width:1.8}
+#zoomValue{font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+#zoomPanel{padding:9px;max-width:100%}
+.zoom-steps{display:flex;align-items:center;gap:6px}
+#zoomRange{width:100px;max-width:25vw;margin:0;min-height:42px}
+#zoomPanel button{min-height:44px}
+.zoom-steps button{width:44px;padding:0;font-size:24px}
+#zoomReset{width:100%;margin-top:5px;font-size:14px;padding:5px 9px}
+#zoomPanel button:disabled{opacity:.4;cursor:default}
+#zoomDock :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+#screenBar{display:none}
+.screen-mode #screenBar{display:block;position:fixed;z-index:6;top:0;left:0;right:0;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:var(--paper)}
+.screen-mode #screenBar .mast{position:static;margin:0}
+.screen-mode #pageFrame{margin-top:var(--screen-bar-height,0px)}
+</style><div id="screenBar"></div><div id="pageFrame"><div id="pageSize"><main id="pageMain"><header><strong>JUST_4_TEACHER</strong><span>Тарасов М.С.</span></header><div class="mast"><h1 data-t="app">Угломер</h1>
+<div class="screen-jumps" data-t-aria="jumpGroup" aria-label="Быстрый переход"><button type="button" id="toDiagram"><span data-t="diagram">Чертёж</span></button><button type="button" id="toAngle"><span data-t="angle">Угол</span></button></div>
+<div class="mast-actions"><select id="languageSelect" data-t-aria="language" aria-label="Язык интерфейса" data-t-title="language" title="Язык интерфейса"><option lang="ru" value="ru">Русский</option><option lang="kk" value="kk">Қазақша</option></select><button id="theme" data-t-title="themeTitle" title="Сменить оформление">◐ Синий чертёж</button>
+<button id="screenToggle" type="button" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path class="expand-mark" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="collapse-mark" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></svg>
+<span id="screenLabel">На весь экран</span></button></div></div>
+<div id="screenNote" role="status" hidden><span data-t="screenNote">Угломер занимает всю доступную область окна браузера.</span></div>
+<noscript><p>Для работы с угломером откройте HTML в браузере с включённым JavaScript.</p><p lang="kk">Бұрышөлшеуішті пайдалану үшін HTML файлын JavaScript қосылған браузерде ашыңыз.</p></noscript><nav id="modes" data-t-aria="modeGroup" aria-label="Режим построения"></nav><div class="pens"><button id="lock"><span data-t="lock">Зафиксировать луч</span></button><button id="removeRay"><span data-t="removeRay">Убрать последний луч</span></button><span id="rayCount" aria-live="polite"></span></div><div class="pens"><button id="pen" aria-pressed="false">✎ Перо</button><label><span data-t="ink">Цвет</span> <input id="ink" type="color" value="#b02d6d"></label><button id="undo"><span data-t="undo">Отменить штрих</span></button><button id="wipe"><span data-t="wipe">Очистить рисунки</span></button></div><article><section id="work" tabindex="-1"><div id="cards"></div><svg id="diagram" viewBox="0 0 600 430" tabindex="0" data-t-aria="diagramHelp" aria-label="Чертёж. Перетащите луч или используйте стрелки клавиатуры"></svg><div id="eq"></div></section><aside id="anglePanel" tabindex="-1"><div class="angle-box"><h2><span data-t="angleAlpha">Угол α</span></h2>
+<button type="button" id="minuteMode" aria-pressed="false"><span data-t="minuteMode">Ввод градусов и минут</span></button>
+<div class="angle-fields"><label for="angle"><span data-t="degrees">Градусы (°)</span><input id="angle" type="number" step="1" min="0" max="360" value="30" aria-describedby="angleError"></label>
+<label id="minutesWrap" for="minutes" hidden><span data-t="minutes">Минуты (′)</span><input id="minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-describedby="angleError"></label></div>
+<small id="angleError" aria-live="polite" hidden></small>
+<div id="minuteTools" hidden><small>1° = 60′</small><button id="backSix" type="button" data-t-aria="backSix" aria-label="Уменьшить на 6 минут">−6′</button><button id="forwardSix" type="button" data-t-aria="forwardSix" aria-label="Увеличить на 6 минут">+6′</button></div></div>
+<input id="range" data-t-aria="range" aria-label="Величина угла" type="range" min="0" max="180" value="60"><div id="quick" class="chips"></div><hr><h2><span data-t="functions">Функции угла α</span></h2><div id="switches"></div><div id="results"></div><small id="rounding">Приближённые значения округляются до тысячных.</small></aside></article><small><span data-t="guide">Потяните ручку, чтобы повернуть, удлинить или укоротить луч. Нажмите «Зафиксировать луч», затем переместите ручку для следующего построения.</span> <span id="keyStep">Стрелки клавиатуры меняют угол на 1°.</span></small><details open><summary><span data-t="summary">Формулы и таблица значений</span></summary><p><span data-t="circleIntro">На единичной окружности P = (x, y). Для любого угла α:</span></p><div class="form"><b>sin α = y</b><b>cos α = x</b><b>tg α = y/x, x ≠ 0</b><b>ctg α = x/y, y ≠ 0</b></div><p><span data-t="triangleIntro">Для острого угла прямоугольного треугольника обозначим противолежащий катет за a, прилежащий за b, гипотенузу за c.</span></p><div class="form"><b>sin α = a/c</b><b>cos α = b/c</b><b>tg α = a/b</b><b>ctg α = b/a</b></div><h2><span data-t="angleTable">Табличные углы полного оборота</span></h2><div class="scroll"><table><thead><tr><th><span data-t="angle">Угол</span></th><th><span data-t="radians">Радианы</span></th><th>sin</th><th>cos</th><th>tg</th><th>ctg</th></tr></thead><tbody id="tbl"></tbody></table></div></details><footer data-t-aria="social" aria-label="Социальные сети автора"><a href="https://www.instagram.com/senpai.0171/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://wa.me/message/ML7T3GPV74VEJ1" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://t.me/MaksimTarasov01" target="_blank" rel="noopener noreferrer">Telegram ↗</a></footer></main></div></div>
+<div id="zoomDock" hidden>
+  <div id="zoomPanel" role="group" data-t-aria="zoomPage" aria-label="Масштаб страницы" hidden>
+    <div class="zoom-steps">
+      <button type="button" id="zoomOut" data-t-aria="zoomOut" aria-label="Уменьшить масштаб">−</button>
+      <input id="zoomRange" type="range" min="50" max="200" step="10" value="100" data-t-aria="zoomPage" aria-label="Масштаб страницы">
+      <button type="button" id="zoomIn" data-t-aria="zoomIn" aria-label="Увеличить масштаб">+</button>
+    </div>
+    <button type="button" id="zoomReset" data-t="zoomReset">Сбросить до 100%</button>
+  </div>
+  <button type="button" id="zoomToggle" aria-expanded="false" aria-controls="zoomPanel" data-t-title="zoomPage" title="Масштаб страницы">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+    <span data-t="zoom">Масштаб</span><output id="zoomValue" aria-live="polite">100%</output>
+  </button>
+</div><script>
+
+const texts = {
+  "ru": {
+    "app": "Угломер",
+    "diagram": "Чертёж",
+    "angle": "Угол",
+    "screenNote": "Угломер занимает всю доступную область окна браузера.",
+    "lock": "Зафиксировать луч",
+    "removeRay": "Убрать последний луч",
+    "undo": "Отменить штрих",
+    "wipe": "Очистить рисунки",
+    "angleAlpha": "Угол α",
+    "minuteMode": "Ввод градусов и минут",
+    "functions": "Функции угла α",
+    "summary": "Формулы и таблица значений",
+    "circleIntro": "На единичной окружности P = (x, y). Для любого угла α:",
+    "triangleIntro": "Для острого угла прямоугольного треугольника обозначим противолежащий катет за a, прилежащий за b, гипотенузу за c.",
+    "angleTable": "Табличные углы полного оборота",
+    "radians": "Радианы",
+    "ink": "Цвет",
+    "degrees": "Градусы (°)",
+    "minutes": "Минуты (′)",
+    "guide": "Потяните ручку, чтобы повернуть, удлинить или укоротить луч. Нажмите «Зафиксировать луч», затем переместите ручку для следующего построения.",
+    "jumpGroup": "Быстрый переход",
+    "themeTitle": "Сменить оформление",
+    "modeGroup": "Режим построения",
+    "diagramHelp": "Чертёж. Перетащите луч или используйте стрелки клавиатуры",
+    "backSix": "Уменьшить на 6 минут",
+    "forwardSix": "Увеличить на 6 минут",
+    "range": "Величина угла",
+    "social": "Социальные сети автора",
+    "language": "Язык интерфейса",
+    "mode0": "Смежные углы",
+    "mode1": "Вокруг точки",
+    "mode2": "Вертикальные углы",
+    "mode3": "Единичная окружность",
+    "mode4": "Четыре функции",
+    "blue": "◐ Синий чертёж",
+    "light": "◐ Светлая тетрадь",
+    "pen": "✎ Перо",
+    "penOn": "✓ Перо включено",
+    "enter": "На весь экран",
+    "exit": "Свернуть",
+    "degreeError": "Введите градусы от 0 до {max}.",
+    "wholeDegreeError": "Введите целые градусы от 0 до {max}.",
+    "minuteError": "Введите целое число минут от 0 до 59.",
+    "round3": "Приближённые значения округляются до тысячных.",
+    "round4": "Приближённые значения округляются до десятитысячных.",
+    "keyStep": "Стрелки клавиатуры меняют угол на {step}.",
+    "coincide": "Прямые совпадают",
+    "equalVertical": "Вертикальные углы равны",
+    "undefinedShort": "не опр.",
+    "undefinedValue": "не определён",
+    "graph": "Чертёж {fn}",
+    "fixed": "Зафиксировано: {n}",
+    "chooseFn": "Выберите функцию выше.",
+    "zoom": "Масштаб",
+    "zoomPage": "Масштаб страницы",
+    "zoomIn": "Увеличить масштаб",
+    "zoomOut": "Уменьшить масштаб",
+    "zoomReset": "Сбросить до 100%"
+  },
+  "kk": {
+    "app": "Бұрышөлшеуіш",
+    "diagram": "Сызба",
+    "angle": "Бұрыш",
+    "screenNote": "Бұрышөлшеуіш браузер терезесінің бүкіл қолжетімді аумағын алып тұр.",
+    "lock": "Сәулені бекіту",
+    "removeRay": "Соңғы сәулені алып тастау",
+    "undo": "Соңғы штрихты өшіру",
+    "wipe": "Суреттерді өшіру",
+    "angleAlpha": "α бұрышы",
+    "minuteMode": "Градус пен минутты енгізу",
+    "functions": "α бұрышының тригонометриялық функциялары",
+    "summary": "Формулалар мен мәндер кестесі",
+    "circleIntro": "P(x, y) нүктесі бірлік шеңбердің бойында жатыр. Кез келген α бұрышы үшін:",
+    "triangleIntro": "Тікбұрышты үшбұрышта α сүйір бұрышына қарсы жатқан катетті a, іргелес жатқан катетті b, ал гипотенузаны c деп белгілейік.",
+    "angleTable": "0°-тан 360°-қа дейінгі кестелік бұрыштар",
+    "radians": "Радиан",
+    "ink": "Түс",
+    "degrees": "Градус (°)",
+    "minutes": "Минут (′)",
+    "guide": "Сәулені бұру, ұзарту немесе қысқарту үшін оның ұшындағы нүктені сүйреңіз. «Сәулені бекіту» түймесін басып, келесі сәулені салу үшін нүктені жылжытыңыз.",
+    "jumpGroup": "Жылдам өту",
+    "themeTitle": "Безендіруді өзгерту",
+    "modeGroup": "Салу режимі",
+    "diagramHelp": "Сызба. Сәулені сүйреңіз немесе пернетақтадағы бағыттауыш пернелерді пайдаланыңыз.",
+    "backSix": "6 минутқа кеміту",
+    "forwardSix": "6 минутқа арттыру",
+    "range": "Бұрыштың шамасы",
+    "social": "Автордың әлеуметтік желілері",
+    "language": "Интерфейс тілі",
+    "mode0": "Сыбайлас бұрыштар",
+    "mode1": "Нүкте төңірегіндегі бұрыштар",
+    "mode2": "Вертикаль бұрыштар",
+    "mode3": "Бірлік шеңбер",
+    "mode4": "Төрт функция",
+    "blue": "◐ Көк сызба",
+    "light": "◐ Ақ дәптер",
+    "pen": "✎ Қалам",
+    "penOn": "✓ Қалам қосулы",
+    "enter": "Толық экран",
+    "exit": "Жию",
+    "degreeError": "Градус өрісіне 0 мен {max} аралығындағы санды енгізіңіз.",
+    "wholeDegreeError": "Градус өрісіне 0 мен {max} аралығындағы бүтін санды енгізіңіз.",
+    "minuteError": "Минут өрісіне 0 мен 59 аралығындағы бүтін санды енгізіңіз.",
+    "round3": "Жуық мәндер үтірден кейінгі үш таңбаға дейін дөңгелектеледі.",
+    "round4": "Жуық мәндер үтірден кейінгі төрт таңбаға дейін дөңгелектеледі.",
+    "keyStep": "Пернетақтадағы бағыттауыш пернелер бұрышты {step} шамасына өзгертеді.",
+    "coincide": "Түзулер беттеседі",
+    "equalVertical": "Вертикаль бұрыштар тең",
+    "undefinedShort": "анықталмаған",
+    "undefinedValue": "анықталмаған",
+    "graph": "{fn} функциясының сызбасы",
+    "fixed": "Бекітілген сәулелер саны: {n}",
+    "chooseFn": "Жоғарыдан функцияны таңдаңыз.",
+    "zoom": "Масштаб",
+    "zoomPage": "Бет масштабы",
+    "zoomIn": "Масштабты үлкейту",
+    "zoomOut": "Масштабты кішірейту",
+    "zoomReset": "100%-ға қайтару"
+  }
+};
+const languageKey = 'just4teacher.uglomer.language';
+let language = 'ru';
+try {
+  if (localStorage.getItem(languageKey) === 'kk') language = 'kk';
+} catch (_) { /* The offline reader can disable browser storage. */ }
+function t(key, values = {}) {
+  return texts[language][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+}
+function numberLocale() { return language === 'kk' ? 'kk-KZ' : 'ru-RU'; }
+
+const $=id=>document.getElementById(id),svg=$('diagram'),names=['mode0','mode1','mode2','mode3','mode4'],fn=['sin','cos','tg','ctg'],colors=['#b2455b','#006c92','#935700','#6552a1'],enabled=[true,true,false,false],angles=[60,115,55,45,30];let mode=4,a=30;
+function button(parent,label,handler){const b=document.createElement('button');b.textContent=label;b.onclick=handler;$(parent).append(b);return b}
+const max=()=>mode===0||mode===2?180:360;
+let minuteMode = false;
+function splitAngle(degrees) {
+  const total = Math.round(degrees * 60);
+  return [Math.floor(total / 60), total % 60];
+}
+function angleText(degrees) {
+  if (!minuteMode) return Number(degrees.toFixed(5)).toLocaleString(numberLocale(),{maximumFractionDigits:5}) + '°';
+  const [whole, minutes] = splitAngle(degrees);
+  return whole + '°' + String(minutes).padStart(2, '0') + '′';
+}
+function set(degrees) {
+  if (!Number.isFinite(degrees)) return;
+  const total = Math.max(0, Math.min(max() * 60, Math.round(degrees * 60)));
+  a = total / 60;
+  angles[mode] = a;
+  render();
+}
+function setFromPointer(degrees) {
+  set(minuteMode ? degrees : Math.round(degrees));
+}
+function clearAngleError() {
+  $('angleError').hidden = true;
+  $('angleError').textContent = '';
+  delete $('angleError').dataset.key;
+  $('angle').removeAttribute('aria-invalid');
+  $('minutes').removeAttribute('aria-invalid');
+}
+function showAngleError(field, key) {
+  clearAngleError();
+  field.setAttribute('aria-invalid','true');
+  $('angleError').dataset.key = key;
+  $('angleError').textContent = t(key, {max:max()});
+  $('angleError').hidden = false;
+}
+function readFields() {
+  const degreeField = $('angle'), minuteField = $('minutes');
+  const degrees = degreeField.valueAsNumber;
+  if (!Number.isFinite(degrees) || degrees < 0 || degrees > max() || (minuteMode && !Number.isInteger(degrees))) {
+    showAngleError(degreeField, minuteMode ? 'wholeDegreeError' : 'degreeError');
+    return;
+  }
+  const minutes = minuteMode && degrees < max() ? minuteField.valueAsNumber : 0;
+  if (!Number.isInteger(minutes) || minutes < 0 || minutes > 59) {
+    showAngleError(minuteField, 'minuteError');
+    return;
+  }
+  set(degrees + minutes / 60);
+}
+function syncAngleControls(keepDraft) {
+  if (!keepDraft) clearAngleError();
+  else if ($('angleError').dataset.key) $('angleError').textContent = t($('angleError').dataset.key, {max:max()});
+  const [whole, minutes] = splitAngle(a);
+  const field = $('angle'), minuteField = $('minutes'), slider = $('range');
+  $('minuteMode').setAttribute('aria-pressed', String(minuteMode));
+  $('minutesWrap').hidden = $('minuteTools').hidden = !minuteMode;
+  field.max = max();
+  field.step = minuteMode || Number.isInteger(a) ? '1' : 'any';
+  const display = minuteMode ? whole : Number(a.toFixed(5));
+  if (!keepDraft && field.valueAsNumber !== display) field.value = display;
+  if (!keepDraft && minuteField.valueAsNumber !== minutes) minuteField.value = minutes;
+  minuteField.disabled = whole === max();
+  slider.max = minuteMode ? max() * 60 : max();
+  slider.step = minuteMode || Number.isInteger(a) ? '1' : 'any';
+  slider.value = minuteMode ? Math.round(a * 60) : a;
+  slider.setAttribute('aria-valuetext', angleText(a));
+  $('backSix').disabled = a === 0;
+  $('forwardSix').disabled = a === max();
+  $('rounding').textContent = t(minuteMode ? 'round4' : 'round3');
+  $('keyStep').textContent = t('keyStep', {step:minuteMode ? '1′' : '1°'});
+}
+$('minuteMode').onclick = () => { minuteMode = !minuteMode; render(); };
+$('backSix').onclick = () => set(a - 6/60);
+$('forwardSix').onclick = () => set(a + 6/60);
+
+names.forEach((name,i)=>button('modes',t(name),()=>{mode=i;set(angles[i])}));
+fn.forEach((name,i)=>button('switches',name,()=>{enabled[i]=!enabled[i];render()}));
+[0,30,45,60,90,120,180,270,360].forEach(v=>button('quick',v+'°',()=>set(v)));
+const rad=d=>d*Math.PI/180,point=(d,r)=>[300+r*Math.cos(rad(d)),212-r*Math.sin(rad(d))];
+function line(p,q,color,width=2,dash=''){return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function label(p,t,color='#223c42'){return '<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="central" fill="'+color+'">'+t+'</text>'}
+function sector(start,end,r,color){if(end<=start)return '';if(end-start>=360)return '<circle cx="300" cy="212" r="'+r+'" fill="'+color+'" opacity=".23"/>';return '<path d="M300 212 L'+point(start,r)+' A'+r+' '+r+' 0 '+(end-start>180?1:0)+' 0 '+point(end,r)+'Z" fill="'+color+'" fill-opacity=".23" stroke="'+color+'" stroke-width="1"/>'}
+function format(n){
+  const digits = minuteMode ? 4 : 3;
+  return Math.abs(n) < 0.5 * 10 ** -digits ? '0' : n.toLocaleString(numberLocale(), {maximumFractionDigits:digits});
+}
+function render(keepDraft = false){const R=145,O=[300,212],P=point(a,R),s=Math.sin(rad(a)),c=Math.cos(rad(a));let h='';
+if(mode===3){h+=line([65,212],[535,212],'#849995')+line([300,30],[300,395],'#849995')+label([544,212],'x')+label([314,28],'y')+'<circle cx="300" cy="212" r="145" fill="none" stroke="#8ba6a0" stroke-width="2"/>'+label([455,228],'1')+label([286,64],'1');if(enabled[0])h+=line([P[0],212],P,colors[0],5);if(enabled[1])h+=line(O,[P[0],212],colors[1],5);h+=sector(0,a,34,'#139b86');$('eq').textContent='P = ('+format(c)+'; '+format(s)+')';}
+else{const b=(mode===1?360:180)-a;h+=sector(0,a,83,'#299888')+sector(a,mode===1?360:180,67,'#a783c1');h+=line(O,[520,212],'#344d50',3);if(mode!==1)h+=line(O,[80,212],'#344d50',3);if(mode===2){h+=line(O,point(a+180,170),'#247d72',3)+sector(180,a+180,83,'#299888')+sector(a+180,360,67,'#a783c1');if(a>10)h+=label(point(180+a/2,104),angleText(a))}
+if(a>0)h+=label(point(a/2,104),angleText(a));if(b>0)h+=label(point(a+b/2,94),angleText(b));$('eq').textContent=mode===2?(a===0||a===180?t('coincide'):t('equalVertical')+': '+angleText(a)+' = '+angleText(a)):angleText(a)+' + '+angleText(b)+' = '+(mode===1?360:180)+'°'}
+const tip=endOf(originFor(false),a,lengths[mode]);h+=historyLayer(originFor(false));h+=line(O,tip,'#157b6b',4)+'<circle cx="300" cy="212" r="4" fill="#213d40"/><circle cx="'+tip[0]+'" cy="'+tip[1]+'" r="10" fill="#fff" stroke="#157b6b" stroke-width="4"/>';svg.innerHTML=h;svg.hidden=mode===4;svg.style.display=mode===4?'none':'';$('cards').hidden=mode!==4;$('eq').hidden=mode===4;
+syncAngleControls(keepDraft);
+Array.from($('quick').children).forEach(b=>b.hidden=parseInt(b.textContent)>max());
+Array.from($('modes').children).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+Array.from($('switches').children).forEach((b,i)=>b.setAttribute('aria-pressed',enabled[i]));
+extras()}
+function angleKey(event) {
+  if (!['ArrowRight','ArrowUp','ArrowLeft','ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const sign = (event.key === 'ArrowRight' || event.key === 'ArrowUp') ? 1 : -1;
+  set(a + sign * (minuteMode ? 1/60 : 1));
+}
+svg.onkeydown = angleKey;
+$('range').onkeydown = angleKey;
+$('range').oninput = e => {
+  const value = e.target.valueAsNumber;
+  set(minuteMode ? value / 60 : Math.round(value));
+};
+for (const input of [$('angle'), $('minutes')]) {
+  input.oninput = readFields;
+  input.onchange = readFields;
+  input.onkeydown = e => { if (e.key === 'Enter') readFields(); };
+}
+
+const fixed=names.map(()=>[]),lengths=names.map(()=>1),rayColors=['#e44b60','#176dcb','#ce7622','#9d5ec7','#008e80'];
+function originFor(small){return small?[150,105,72]:[300,212,mode===3?145:170]}
+function endOf(o,deg,k){return [o[0]+o[2]*k*Math.cos(rad(deg)),o[1]-o[2]*k*Math.sin(rad(deg))]}
+function historyLayer(o){return fixed[mode].map((r,i)=>{const t=endOf(o,r.angle,r.k),color=rayColors[i%rayColors.length];return line(o,t,color,3)+label([t[0],t[1]+(t[1]<o[1]?13:-12)],String(i+1),color)}).join('')}
+function aim(p,small){const o=originFor(small),dx=p.x-o[0],dy=o[1]-p.y;if(Math.hypot(dx,dy)<3)return;let d=Math.atan2(dy,dx)*180/Math.PI;if(max()===180&&d<0)d=dx<0?180:0;else if(d<0)d+=360;
+lengths[mode]=Math.min((small?95:197)/o[2],Math.max(.13,Math.hypot(dx,dy)/o[2]));setFromPointer(d)}
+$('lock').onclick=()=>{fixed[mode].push({angle:a,k:lengths[mode]});render()};
+$('removeRay').onclick=()=>{fixed[mode].pop();render()};
+const common=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
+const rows=[['0','1','0',null],['1/2','√3/2','√3/3','√3'],['√2/2','√2/2','1','1'],['√3/2','1/2','√3','√3/3'],['1','0',null,'0']];
+function exact(deg,i){const d=deg%360,ref=Math.min(d,360-d,Math.abs(180-d)),r=[0,30,45,60,90].indexOf(ref);if(r<0)return undefined;const v=rows[r][i];if(!v||v==='0')return v;let neg=i===0?d>180:i===1?d>90&&d<270:(d>90&&d<180)||(d>270&&d<360);return (neg?'−':'')+v}
+function pretty(v){if(v===null)return t('undefinedShort');if(!v.includes('/'))return v;let [n,d]=v.split('/');return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>'}
+function gcd(x,y){return y?gcd(y,x%y):x}
+function pi(d){if(!d)return '0';let g=gcd(d,180),n=d/g,k=180/g;return (n===1?'':n)+'π'+(k===1?'':'/'+k)}
+function renderTable() { $('tbl').innerHTML=common.map(d=>'<tr data-angle="'+d+'"><td>'+d+'°</td><td>'+pi(d)+'</td>'+fn.map((_,i)=>'<td>'+pretty(exact(d,i))+'</td>').join('')+'</tr>').join(''); }
+let drawing=false,active=null;const strokes=[];
+const graphs=fn.map((f,i)=>{let card=document.createElement('figure');card.className='card';card.innerHTML='<svg viewBox="0 0 300 212" tabindex="0" aria-label="'+t('graph',{fn:f})+'"></svg><figcaption></figcaption>';$('cards').append(card);return card.firstChild});
+function key(i){return mode+':'+i}
+function inks(i){return strokes.filter(s=>s.key===key(i)).map(s=>'<polyline points="'+s.points.join(' ')+'" fill="none" stroke="'+s.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>').join('')}
+function disp(i){let x=exact(a,i);const ang=rad(a),s=Math.sin(ang),c=Math.cos(ang);return fn[i]+' '+angleText(a)+' '+(x===undefined?'≈ '+format([s,c,s/c,c/s][i]):x===null?'— '+t('undefinedValue'):'= '+pretty(x))}
+function extras(){
+ $('lock').disabled=drawing;$('removeRay').disabled=!fixed[mode].length;$('rayCount').textContent=t('fixed',{n:fixed[mode].length});
+ const x=Math.cos(rad(a)),y=Math.sin(rad(a)),O=[150,105],P=[150+72*x,105-72*y],fg='var(--text)',hi='var(--accent)';
+ graphs.forEach((g,i)=>{g.parentElement.hidden=!enabled[i];let h=line([23,105],[276,105],fg)+line([150,12],[150,195],fg)+label([282,105],'x',fg)+label([163,14],'y',fg)+'<circle cx="150" cy="105" r="72" fill="none" stroke="'+fg+'" stroke-width="2"/>';
+ if(i===0)h+=line([P[0],105],P,hi,5);if(i===1)h+=line(O,[P[0],105],hi,5);
+ if(i===2||i===3){let vertical=i===2;const denom=vertical?x:y,num=vertical?y:x;h+=vertical?line([222,7],[222,202],fg,1,'4 4'):line([16,33],[284,33],fg,1,'4 4');if(Math.abs(denom)>1e-8){let v=num/denom,lim=vertical?1.29:1.8,u=Math.max(-lim,Math.min(lim,v));let dest=vertical?[222,105-u*72]:[150+u*72,33];h+=line(vertical?[222,105]:[150,33],dest,hi,4);const factor=Math.min(1,lim/(Math.abs(v)||1));h+=line(O,vertical?[150+72*factor,105-v*72*factor]:[150+v*72*factor,105-72*factor],fg,1,'4 4');if(Math.abs(v)>lim)h+=label(dest,vertical?(v>0?'↑':'↓'):(v>0?'→':'←'),hi)}}
+ const tip=endOf(originFor(true),a,lengths[mode]);h+=historyLayer(originFor(true));h+=line(O,tip,fg,3)+'<circle cx="'+tip[0]+'" cy="'+tip[1]+'" r="6" fill="var(--hi)" stroke="'+fg+'" stroke-width="2"/>';g.innerHTML=h+inks(i);g.nextSibling.innerHTML=disp(i)});
+ if(mode!==4)svg.insertAdjacentHTML('beforeend',inks(-1));
+ $('results').innerHTML=fn.map((_,i)=>enabled[i]?'<div>'+disp(i)+'</div>':'').join('')||t('chooseFn');
+ document.querySelectorAll('#tbl tr').forEach(r=>r.classList.toggle('current',+r.dataset.angle===a));
+ $('undo').disabled=$('wipe').disabled=!strokes.some(s=>s.key.startsWith(mode+':'))}
+enabled.fill(true);
+function updateThemeLabel() {
+  $('theme').textContent = t(document.body.classList.contains('blue') ? 'light' : 'blue');
+}
+$('theme').onclick=()=>{document.body.classList.toggle('blue');updateThemeLabel();};
+$('pen').onclick=()=>{drawing=!drawing;$('pen').setAttribute('aria-pressed',drawing);$('pen').textContent=t(drawing?'penOn':'pen');render()};
+$('undo').onclick=()=>{for(let i=strokes.length-1;i>=0;i--)if(strokes[i].key.startsWith(mode+':')){strokes.splice(i,1);break}render()};
+$('wipe').onclick=()=>{for(let i=strokes.length-1;i>=0;i--)if(strokes[i].key.startsWith(mode+':'))strokes.splice(i,1);render()};
+function mouse(g,e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse())}
+[svg,...graphs].forEach((g,idx)=>{const i=idx-1;
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel']){
+ g.addEventListener(type,e=>{e.stopImmediatePropagation();
+ if(type==='pointerdown'){if(active)return;g.setPointerCapture(e.pointerId);active={g,id:e.pointerId};if(drawing){let p=mouse(g,e);active.stroke={key:key(i),color:$('ink').value,points:[[p.x,p.y],[p.x+.01,p.y]]};strokes.push(active.stroke)}}
+ if(!active||active.id!==e.pointerId||active.g!==g)return;
+ if(type==='pointerup'||type==='pointercancel'){active=null;return}
+ let p=mouse(g,e);if(active.stroke){active.stroke.points.push([+p.x.toFixed(2),+p.y.toFixed(2)]);render()}else aim(p,i>=0)
+ },true)}
+ if(i>=0)g.onkeydown=svg.onkeydown});
+
+// The same document and drawing stay mounted when the display mode changes.
+const screenButton = $('screenToggle');
+const screenRoot = document.documentElement;
+let screenActive = false;
+let waitingForScreen = false;
+let wasNative = false;
+let screenRevision = 0;
+let previousScroll = 0;
+let previousPan = 0;
+function nativeScreen() {
+  return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || null;
+}
+function updateScreenButton() {
+  screenButton.setAttribute('aria-pressed', String(screenActive));
+  $('screenLabel').textContent = screenButton.title = t(screenActive ? 'exit' : 'enter');
+  const standalone = navigator.standalone === true ||
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches;
+  $('screenNote').hidden = !screenActive || waitingForScreen || !!nativeScreen() || standalone;
+}
+function setScreenLayout(active) {
+  if (active === screenActive) return;
+  if (active) { previousScroll = window.scrollY; previousPan = $('pageFrame').scrollLeft; }
+  screenRevision++;
+  screenActive = active;
+  waitingForScreen = false;
+  screenRoot.classList.toggle('screen-mode', active);
+  if (active) $('screenBar').appendChild(mast);
+  else mastMarker.parentNode.insertBefore(mast,mastMarker.nextSibling);
+  sizeZoomPage();
+  updateScreenButton();
+  if (active) { $('pageFrame').scrollLeft = 0; window.scrollTo(0,0); }
+  else {
+    $('pageFrame').scrollLeft = previousPan;
+    screenButton.focus({preventScroll:true});
+    window.scrollTo(0,previousScroll);
+  }
+}
+function leaveScreen() {
+  if (nativeScreen() === screenRoot) {
+    const stop = document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen;
+    if (stop) {
+      try {
+        const result = stop.call(document);
+        if (result && typeof result.then === 'function') result.then(syncNative, syncNative);
+      } catch (_) { syncNative(); }
+      return;
+    }
+  }
+  setScreenLayout(false);
+}
+function syncNative() {
+  if (nativeScreen() === screenRoot) {
+    wasNative = true;
+    waitingForScreen = false;
+    if (!screenActive) { setScreenLayout(true); leaveScreen(); return; }
+  } else if (wasNative) {
+    wasNative = false;
+    setScreenLayout(false);
+  }
+  updateScreenButton();
+}
+function enterScreen() {
+  setScreenLayout(true);
+  const request = screenRoot.requestFullscreen || screenRoot.webkitRequestFullscreen || screenRoot.webkitRequestFullScreen;
+  const allowed = screenRoot.requestFullscreen ? document.fullscreenEnabled : document.webkitFullscreenEnabled;
+  if (!request || allowed === false) return;
+  const revision = screenRevision;
+  function settle() {
+    if (screenRevision !== revision) return;
+    waitingForScreen = false;
+    syncNative();
+  }
+  waitingForScreen = true;
+  updateScreenButton();
+  try {
+    const result = screenRoot.requestFullscreen === request
+      ? request.call(screenRoot, {navigationUI:'hide'})
+      : request.call(screenRoot);
+    if (result && typeof result.then === 'function') result.then(settle, settle);
+    // Some browser hosts silently decline and leave even a returned Promise pending.
+    window.setTimeout(() => { if (waitingForScreen) settle(); }, 1000);
+  } catch (_) { settle(); }
+}
+screenButton.addEventListener('click', () => screenActive ? leaveScreen() : enterScreen());
+['fullscreenchange','webkitfullscreenchange'].forEach(type => document.addEventListener(type,syncNative));
+['fullscreenerror','webkitfullscreenerror'].forEach(type => document.addEventListener(type,() => {
+  waitingForScreen = false;
+  updateScreenButton();
+}));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('zoomPanel').hidden) {
+    event.preventDefault();
+    setZoomPanel(false);
+    $('zoomToggle').focus({preventScroll:true});
+    return;
+  }
+  if (event.key === 'Escape' && screenActive) leaveScreen();
+});
+function jumpTo(id) {
+  const target = $(id);
+  target.focus({preventScroll:true});
+  const toolbarHeight = document.querySelector('.mast').getBoundingClientRect().height;
+  const rect = target.getBoundingClientRect();
+  const frame = $('pageFrame');
+  if (rect.left < 0 || rect.right > frame.clientWidth) frame.scrollLeft += rect.left - 8;
+  const top = window.scrollY + rect.top - toolbarHeight - 8;
+  window.scrollTo(0, Math.max(0, top));
+}
+$('toDiagram').onclick = () => jumpTo('work');
+$('toAngle').onclick = () => jumpTo('anglePanel');
+function applyLanguage(keepDraft) {
+  document.documentElement.lang = language;
+  document.title = t('app');
+  $('languageSelect').value = language;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-t-aria]').forEach(el => { el.setAttribute('aria-label',t(el.dataset.tAria)); });
+  document.querySelectorAll('[data-t-title]').forEach(el => { el.title = t(el.dataset.tTitle); });
+  [...$('modes').children].forEach((el,i) => { el.textContent = t(names[i]); });
+  graphs.forEach((graph,i) => graph.setAttribute('aria-label',t('graph',{fn:fn[i]})));
+  $('pen').textContent = t(drawing ? 'penOn' : 'pen');
+  updateThemeLabel();
+  updateScreenButton();
+  renderTable();
+  render(keepDraft);
+}
+$('languageSelect').addEventListener('change', event => {
+  language = event.target.value === 'kk' ? 'kk' : 'ru';
+  try { localStorage.setItem(languageKey, language); } catch (_) { /* Keep the choice for this session. */ }
+  applyLanguage(true);
+});
+const mast = document.querySelector('.mast');
+const mastMarker = document.createComment('toolbar');
+mast.before(mastMarker);
+const zoomKey = 'just4teacher.uglomer.zoom';
+let zoomPercent = 100;
+try {
+  const saved = Number(localStorage.getItem(zoomKey));
+  if (saved >= 50 && saved <= 200 && saved % 10 === 0) zoomPercent = saved;
+} catch (_) { /* The local file can run without persistent storage. */ }
+
+function sizeZoomPage() {
+  const page = $('pageMain'), frame = $('pageFrame'), size = $('pageSize');
+  page.style.setProperty('--layout-width',frame.clientWidth + 'px');
+  const scale = zoomPercent / 100;
+  page.style.transform = scale === 1 ? 'none' : 'scale(' + scale + ')';
+  const bounds = page.getBoundingClientRect();
+  size.style.width = Math.ceil(bounds.width) + 'px';
+  size.style.height = Math.ceil(bounds.height) + 'px';
+  frame.style.setProperty('--screen-bar-height',$('screenBar').offsetHeight+'px');
+  document.body.style.backgroundSize = (20 * scale) + 'px ' + (20 * scale) + 'px';
+}
+function showZoomValue() {
+  $('zoomRange').value = zoomPercent;
+  $('zoomValue').textContent = zoomPercent + '%';
+  $('zoomRange').setAttribute('aria-valuetext',zoomPercent+'%');
+  $('zoomIn').disabled = zoomPercent === 200;
+  $('zoomOut').disabled = zoomPercent === 50;
+}
+function changeZoom(value) {
+  const next = Math.min(200,Math.max(50,Math.round(value / 10) * 10));
+  if (!Number.isFinite(next) || next === zoomPercent) return;
+  const frame = $('pageFrame'), page = $('pageMain'), old = page.getBoundingClientRect();
+  const top = window.scrollY, left = frame.scrollLeft;
+  const x = frame.clientWidth / 2, y = window.innerHeight / 2, ratio = next / zoomPercent;
+  zoomPercent = next;
+  sizeZoomPage();
+  const now = page.getBoundingClientRect();
+  // Keep the visible work at the same place when zooming a scrolled drawing.
+  frame.scrollLeft = left > 0 ? frame.scrollLeft + now.left + (x-old.left)*ratio - x : 0;
+  if (top > 0) window.scrollBy(0, now.top + (y-old.top)*ratio - y);
+  showZoomValue();
+  try { localStorage.setItem(zoomKey,String(next)); } catch (_) {}
+}
+function setZoomPanel(open) {
+  $('zoomPanel').hidden = !open;
+  $('zoomToggle').setAttribute('aria-expanded',String(open));
+}
+$('zoomToggle').onclick = () => setZoomPanel($('zoomPanel').hidden);
+$('zoomIn').onclick = () => changeZoom(zoomPercent+10);
+$('zoomOut').onclick = () => changeZoom(zoomPercent-10);
+$('zoomReset').onclick = () => changeZoom(100);
+$('zoomRange').oninput = event => changeZoom(event.target.valueAsNumber);
+document.addEventListener('pointerdown', event => {
+  if (!$('zoomPanel').hidden && !$('zoomDock').contains(event.target)) setZoomPanel(false);
+});
+let sizeFrame = 0;
+function queueZoomSize() {
+  if (!sizeFrame) sizeFrame = requestAnimationFrame(() => { sizeFrame = 0; sizeZoomPage(); });
+}
+if ('ResizeObserver' in window) {
+  const sizing = new ResizeObserver(queueZoomSize);
+  sizing.observe($('pageMain'));
+  sizing.observe($('screenBar'));
+} else {
+  new MutationObserver(queueZoomSize).observe($('pageMain'), {subtree:true,childList:true,characterData:true});
+}
+window.addEventListener('resize',queueZoomSize);
+window.addEventListener('load',queueZoomSize);
+document.querySelector('details').addEventListener('toggle',queueZoomSize);
+applyLanguage(false);
+$('zoomDock').hidden = false;
+showZoomValue();
+sizeZoomPage();
+</script></html>
